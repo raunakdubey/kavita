@@ -13,7 +13,7 @@ body{margin:0;overflow:hidden;font-family:sans-serif}
 </head>
 <body>
 <button id="msg">कविता सुनने के लिए यहाँ tap करें</button>
-<a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: false" embedded vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+<a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
   <a-assets>
     <video id="poem" src="./poem.mp4" preload="auto" playsinline webkit-playsinline></video>
   </a-assets>
@@ -33,6 +33,7 @@ msg.onclick=()=>{
   msg.textContent='अब camera को card पर रखें';
   scene.systems['mindar-image-system'].start();
   msg.disabled=true;
+  video.addEventListener('error',()=>{msg.style.display='block'; msg.textContent='poem.mp4 load nahi hui';});
 };
 card.addEventListener('targetFound',()=>{visible=true; msg.style.display='none'; if(ready) video.play();});
 card.addEventListener('targetLost',()=>{visible=false; video.pause(); msg.style.display='block'; msg.textContent='camera को card पर रखें';});
