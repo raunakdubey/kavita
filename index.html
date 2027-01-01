@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>प्रेम की कविता</title>
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<style>
+body{margin:0;overflow:hidden;font-family:sans-serif}
+#msg{position:fixed;left:16px;right:16px;bottom:24px;z-index:10;padding:14px;border:0;border-radius:12px;background:#f4e4c8;color:#4a2412;font-size:18px;text-align:center}
+</style>
+</head>
+<body>
+<button id="msg">कविता सुनने के लिए यहाँ tap करें</button>
+<a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: false" embedded vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  <a-assets>
+    <video id="poem" src="./poem.mp4" preload="auto" playsinline webkit-playsinline></video>
+  </a-assets>
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <a-entity id="card" mindar-image-target="targetIndex: 0">
+    <a-video src="#poem" width="0.703" height="1.25"></a-video>
+  </a-entity>
+</a-scene>
+<script>
+const msg=document.getElementById('msg'), video=document.getElementById('poem'),
+      card=document.getElementById('card'), scene=document.querySelector('a-scene');
+let visible=false, ready=false;
+msg.onclick=()=>{
+  // tap ke andar video "unlock" karna zaroori hai, tabhi awaaz chalegi
+  video.play().then(()=>{ if(!visible) video.pause(); });
+  ready=true;
+  msg.textContent='अब camera को card पर रखें';
+  scene.systems['mindar-image-system'].start();
+  msg.disabled=true;
+};
+card.addEventListener('targetFound',()=>{visible=true; msg.style.display='none'; if(ready) video.play();});
+card.addEventListener('targetLost',()=>{visible=false; video.pause(); msg.style.display='block'; msg.textContent='camera को card पर रखें';});
+</script>
+</body>
+</html>
